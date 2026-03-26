@@ -1,0 +1,27 @@
+{
+  "flutter": {
+    "platforms": {
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "pcstreaming-d9cff",
+          "configurations": {
+            "web": "1:957340313612:web:96b37cc8b825b367eaa629",
+            "windows": "1:957340313612:web:21ae489f2d507a8aeaa629"
+          }
+        }
+      }
+    }
+  },
+  "emulators": {    
+    "auth": {
+      "port": 9099
+    },    
+    "firestore": {
+      "port": 8080
+    },
+    "ui": {
+      "enabled": true      
+    },
+    "singleProjectMode": true
+  }
+}
