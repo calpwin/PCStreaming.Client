@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:pcstreaming_client/route/personal.route.dart';
+import 'package:pcstreaming_client/route/edit_computers.route.dart';
+import 'package:pcstreaming_client/route/show_computers.route.dart';
+import 'package:pcstreaming_client/route/stream.route.dart';
 
 class BaseRouteWidget extends StatefulWidget {
   final Widget? child;
@@ -34,22 +36,22 @@ class BaseRouteState extends State<BaseRouteWidget> {
             ),
             ListTile(
               leading: const Icon(Icons.home),
-              title: const Text('User chat'),
+              title: const Text('Streams'),
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => PersonalRouteWidget()),
+                  MaterialPageRoute(builder: (context) => ShowComputersRouteWidget()),
                 );
               },
             ),
             ListTile(
               leading: const Icon(Icons.settings),
-              title: const Text('Your channels'),
+              title: const Text('Edit computers'),
               onTap: () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => PersonalRouteWidget(),
+                    builder: (context) => EditComputersRouteWidget(),
                   ),
                 );
               },

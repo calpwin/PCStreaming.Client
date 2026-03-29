@@ -1,12 +1,20 @@
+import 'dart:js_interop';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:js_interop_utils/js_interop_utils.dart';
 import 'package:pcstreaming_client/app_ioc.dart';
 import 'package:pcstreaming_client/firebase_options.dart';
 import 'package:pcstreaming_client/route/personal.route.dart';
 import 'package:pcstreaming_client/widget/login.widget.dart';
+import 'package:universal_platform/universal_platform.dart';
+import 'package:web/helpers.dart';
+import 'package:web/web.dart' as web;
+import 'dart:js_interop';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,7 +23,8 @@ void main() async {
   if (kDebugMode) {
     try {
       final emulatorHost = defaultTargetPlatform != TargetPlatform.android
-          ? "127.0.0.1"
+          // ? "127.0.0.1"
+          ? "192.168.31.134"
           : "192.168.31.133";
       // final emulatorHost = '192.168.31.133';
 
@@ -38,6 +47,15 @@ void main() async {
       );
     } on Exception catch (e) {
       // TODO
+    }
+
+    // InAppWebView settings
+    if (kDebugMode) {
+      PlatformInAppWebViewController.debugLoggingSettings.enabled = true;
+
+      if (UniversalPlatform.isAndroid) {
+        InAppWebViewController.setWebContentsDebuggingEnabled(true);
+      }
     }
 
     await AppIoC.PersonRepository.generateTestData();
@@ -72,9 +90,23 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+  InAppWebViewController? webViewController;
+  // InAppLocalhostServer localhostServer = InAppLocalhostServer(port: 8036);
+
   @override
   Widget build(BuildContext context) {
     return false ? LoginWidget() : PersonalRouteWidget();
-    // return Text('dsdsdsd');
+    // return 
+  }
+
+  @override
+  void initState() {
+    super.initState();    
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    // localhostServer.close();
   }
 }
